@@ -1,0 +1,140 @@
+/* ============================================================
+   AI 杀 - 全局样式
+   深色三国主题，参考经典三国杀桌游视觉
+   ============================================================ */
+
+:root {
+  --bg-primary: #f5f0e8;
+  --bg-secondary: #ede4d3;
+  --bg-card: #ffffff;
+  --border-color: #d4c5a9;
+  --text-primary: #3d3226;
+  --text-secondary: #7a6b58;
+  --accent-gold: #c8963e;
+  --accent-red: #c0392b;
+  --accent-green: #1e8449;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3d3d5c;
+  border-radius: 2px;
+}
+
+/* 动画 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ===== 游戏动画（参考 yzs CSS keyframes） ===== */
+
+/* 伤害震动 */
+@keyframes seat-hit {
+  0%   { transform: scale(1);   box-shadow: 0 0 0 0 rgba(239,68,68,0.55); }
+  45%  { transform: scale(1.05); box-shadow: 0 0 0 8px rgba(239,68,68,0.12); }
+  100% { transform: scale(1);   box-shadow: none; }
+}
+
+/* 格挡/闪避 */
+@keyframes seat-block {
+  0%   { transform: scale(1);   box-shadow: 0 0 0 0 rgba(96,165,250,0.55); }
+  45%  { transform: scale(1.03); box-shadow: 0 0 0 8px rgba(96,165,250,0.12); }
+  100% { transform: scale(1);   box-shadow: none; }
+}
+
+/* 判定卡展示 pop */
+@keyframes action-pop {
+  0%   { opacity: 0; transform: scale(0.7); }
+  70%  { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* 目标选择脉冲 */
+@keyframes target-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37,99,235,0.4); }
+  50%      { box-shadow: 0 0 0 6px rgba(37,99,235,0.1); }
+}
+
+/* 手牌摸入动画（组件内使用） */
+@keyframes card-draw-in {
+  0%   { opacity: 0; transform: translateY(-28px) scale(0.96); }
+  65%  { opacity: 1; transform: translateY(3px)  scale(1.01); }
+  100% { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+/* ===== 动画 Utility Classes ===== */
+.seat-hit {
+  animation: seat-hit 0.6s ease-out both;
+}
+.seat-block {
+  animation: seat-block 0.55s ease-out both;
+}
+.card-draw {
+  animation: card-draw-in 0.34s ease-out both;
+}
+.action-pop {
+  animation: action-pop 0.35s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+.target-pulse {
+  animation: target-pulse 1.2s ease-in-out infinite;
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* 按钮通用 */
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:focus {
+  outline: none;
+}
+
+input::placeholder {
+  color: #555;
+}
